@@ -66,7 +66,6 @@ api_key=os.getenv("tool_model_api_key")
 # llm = ChatOllama(model='gemma3:4b')
 print(model)
 print(base_url)
-print(api_key)
 
 
 llm = ChatNVIDIA(model="meta/llama-3.1-8b-instruct",base_url=base_url,api_key=api_key,timeout=120).bind_tools(tools=tools,tool_choice="auto",parallel_tool_calls=False)
