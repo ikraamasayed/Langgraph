@@ -200,3 +200,38 @@ This repository is a collection of learning experiments and prototypes rather th
 Some implementations demonstrate working workflow patterns in code, while runtime reproducibility, testing, and documentation still require improvement.
 
 **Author:** [Ikraama Sayed](https://github.com/ikraamasayed)
+
+## Keyboard Shortcuts
+
+These are experimental CLI scripts — no custom keyboard shortcuts implemented.  
+Standard terminal shortcuts apply (Ctrl+C to interrupt, Ctrl+L to clear, ↑/↓ for history).
+
+## Contributor Assessment
+
+**Would a new contributor understand this project today?**
+
+**Partially.** The README explains each experiment well, but significant gaps exist:
+
+**What works:**
+- Clear experiment breakdown with file references
+- Installation instructions (though `pyproject.toml` workspace is broken)
+- Environment variable documentation per experiment
+- Honest status assessment ("learning experiments, not production")
+
+**Blockers for contributors:**
+- **Broken workspace config**: `pyproject.toml` references `AI_Search_Agent` which doesn't exist in the repo
+- **Inconsistent env vars**: Each script uses different variable names (`model`, `tool_model`, `fast_model`, etc.)
+- **Machine-specific paths**: Some scripts may have hardcoded local paths (ChromaDB directory, PDF location)
+- **No unified entry point**: Each script runs independently with different requirements
+- **No tests**: Zero test coverage for graph execution, tool calling, or RAG retrieval
+- **No contribution guidelines**: No `CONTRIBUTING.md`, issue templates, or PR templates
+- **Python 3.14** listed but not widely available — should be 3.10+
+
+**Recommended first steps for a new contributor:**
+1. Fix `pyproject.toml` workspace (remove missing `AI_Search_Agent` member)
+2. Create `.env.example` with all documented variable names
+3. Standardize environment configuration (consider `pydantic-settings`)
+4. Add `CONTRIBUTING.md` with experiment-specific run instructions
+5. Add basic tests for at least one experiment (e.g., ReAct agent tool calling)
+6. Consider organizing into a `src/` package with shared utilities
+
